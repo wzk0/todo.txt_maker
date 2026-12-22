@@ -1,0 +1,9 @@
+{
+  "name": "bento-todo-maker",
+  "version": "1.0.0",
+  "private": false,
+  "description": "便当的 todo.txt maker — anonymous, server-backed todo.txt editor",
+  "license": "GPL-3.0-only",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": { "start": "node server.mjs", "test": "node --test test/*.test.mjs" }
+}
