@@ -29,7 +29,7 @@
 .tabs.show-preview::before{transform:translateX(calc(100% + 3px))}
 .tab{justify-content:center;align-items:center;line-height:1.25;background:transparent!important;box-shadow:none!important;transition:color .2s}.tab i{display:inline-flex;align-items:center;justify-content:center;flex:none}.tab i svg{display:block}.tab:hover{color:var(--ink)}
 .completion-meter{display:flex;align-items:center;gap:8px;position:absolute;left:50%;transform:translateX(-50%);font:12px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;border-radius:8px;padding:4px 7px}
-.completion-ring{width:32px;height:32px;stroke-width:3;transform:rotate(-90deg);overflow:visible}.ring-track{stroke:var(--line)}.ring-fill{stroke:var(--accent);stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .55s cubic-bezier(.2,.8,.25,1)}.ring-check{opacity:0;transform:rotate(90deg);transform-origin:center;stroke:var(--accent);stroke-width:1.8;transition:opacity .25s}.all-done .ring-check{opacity:1}.all-done #progressCount{color:var(--accent)}
+.completion-ring{width:32px;height:32px;transform:rotate(-90deg);overflow:visible}.ring-track,.ring-fill{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.ring-track{stroke:color-mix(in srgb,var(--accent) 16%,var(--line));stroke-dasharray:100 100;transition:stroke-dasharray .6s cubic-bezier(.2,.85,.25,1),stroke-dashoffset .6s cubic-bezier(.2,.85,.25,1),opacity .25s}.ring-fill{stroke:var(--accent);stroke-dasharray:100 100;stroke-dashoffset:100;opacity:0;transition:stroke-dashoffset .6s cubic-bezier(.2,.85,.25,1),opacity .25s}.ring-check{opacity:0;transform:rotate(90deg) scale(.4);transform-origin:center;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s,transform .5s cubic-bezier(.34,1.56,.64,1)}.all-done .ring-check{opacity:1;transform:rotate(90deg) scale(1)}.all-done #progressCount{color:var(--accent)}
 #taskList{position:relative}.sort-filter{min-width:76px;max-width:140px;color:var(--muted)}.sort-filter:hover{color:var(--ink)}.task{align-items:center;position:relative;gap:12px;border-radius:9px;transition:background-color .18s ease,border-radius .18s ease;min-height:73px}.task:hover{background:var(--bg)}
 .task-checkbox{margin-right:7px}.task-body{align-self:center}.task-actions{display:flex;align-items:center;gap:4px;flex:none}.task-actions .icon-btn{display:grid;place-items:center;flex:none;width:34px;height:34px;min-height:0;padding:0;border-radius:7px;color:var(--muted);transition:background .18s,color .18s,transform .18s}.task-actions .icon-btn svg{width:17px;height:17px}.task-actions .icon-btn:hover{background:var(--soft);color:var(--ink)}.task-actions .task-delete:hover{background:color-mix(in srgb,var(--danger) 12%,var(--paper));color:var(--danger)}.task-actions .drag-handle{cursor:grab;touch-action:none}.drag-handle svg{stroke:none;fill:currentColor}.task-actions .drag-handle:active{cursor:grabbing}
 .task-heading{line-height:1.6;overflow-wrap:anywhere}.priority-mark{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;color:var(--priority-color);background:color-mix(in srgb,var(--priority-color) 15%,var(--paper));font:700 12px/1.3 var(--mono);font-variant-numeric:tabular-nums;padding:3px 7px;border-radius:5px}.priority-mark svg{width:14px;height:14px;stroke-width:1.9}.priority-mark .flag-fill{fill:currentColor;fill-opacity:.17}.priority-mark .flag-pole{stroke-width:1.6}.priority-mark span{min-width:9px;text-align:center}.priority-high{--priority-color:#a34d42}.priority-medium{--priority-color:#9b6b31}.priority-low{--priority-color:#66835d}.priority-other{--priority-color:#777d89}.task.completed .priority-mark{opacity:.7}.completion-tag{white-space:nowrap;flex:none}.completion-tag.animating{overflow:hidden;will-change:width,opacity,transform}
@@ -42,7 +42,7 @@ body,.topbar,.card,.gutter,dialog{transition:background-color .28s,color .28s,bo
 @keyframes dialog-out{to{opacity:0;transform:translateY(8px) scale(.98)}}
 @keyframes backdrop-in{from{opacity:0}to{opacity:1}}@keyframes backdrop-out{to{opacity:0}}
 dialog[open]{will-change:transform,opacity;animation:dialog-in .28s cubic-bezier(.2,.75,.25,1) both}dialog[open]::backdrop{will-change:opacity;animation:backdrop-in .24s ease both}dialog.closing{animation:dialog-out .17s ease both;pointer-events:none}dialog.closing::backdrop{animation:backdrop-out .17s ease both}
-@keyframes tooltip-in{from{opacity:0;transform:translateY(-3px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}[data-tip]{-webkit-touch-callout:none;touch-action:manipulation}.tooltip{position:fixed;inset:auto;margin:0;border:0;z-index:30;pointer-events:none;background:var(--ink);color:var(--paper);border-radius:7px;padding:7px 10px;font-size:12px;line-height:1.4;white-space:nowrap;box-shadow:0 4px 15px #0002;animation:tooltip-in .16s ease both}
+@keyframes tooltip-in{from{opacity:0;transform:translateY(-3px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}[data-tip]{-webkit-touch-callout:none;touch-action:manipulation}.tooltip{position:fixed;inset:auto;margin:0;border:0;z-index:30;pointer-events:none;background:var(--ink);color:var(--paper);border-radius:7px;padding:7px 10px;font-size:12px;line-height:1.4;white-space:pre-line;max-width:min(400px,calc(100vw - 16px));box-shadow:0 4px 15px #0002;animation:tooltip-in .16s ease both}
 @media(max-width:680px){.preview-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.preview-controls .filter{min-width:0;max-width:none;width:100%}.workspace{padding-top:32px}.editor-toolbar{padding:9px 10px}.actions .icon-btn,.toolbar-actions .icon-btn{width:39px;height:39px}.completion-meter{gap:4px;padding:2px}.completion-ring{width:26px;height:26px}.completion-meter span{font-size:11px}.task{gap:8px;padding:13px 11px}.task-checkbox{margin-right:5px}.task-actions{gap:2px}.task-actions .icon-btn{width:30px;height:30px}.task-actions .icon-btn svg{width:16px;height:16px}.preview{padding:12px}.editor-area,.gutter{height:442px}}
 @media(max-width:390px){.completion-meter{position:static;transform:none;margin-left:auto;margin-right:3px}.completion-meter span{display:none}.tab{padding:8px 9px}.toolbar-actions{gap:2px}.toolbar-actions .icon-btn{width:35px}.task{gap:6px}.task-actions .icon-btn{width:28px;height:28px}}
 @media(hover:none){.task:hover{background:transparent}.task.drag-source{background:var(--accent-soft)}}
@@ -95,7 +95,7 @@ select:not([hidden]){appearance:none;padding-right:30px!important;background-ima
 
 .tag.context-tag,.tag.creation-tag,.tag.completion-tag,.tag.due-tag,.tag.threshold-tag,.tag.rec-tag{color:var(--tag-color);background:color-mix(in srgb,var(--tag-color) 13%,var(--paper))}.context-tag{--tag-color:#526b88}.creation-tag{--tag-color:#796789}.completion-tag{--tag-color:#41776b}.due-tag{--tag-color:#966738}.threshold-tag{--tag-color:#5f6a9e}.rec-tag{--tag-color:#8a5f76}:root[data-theme=dark] .context-tag{--tag-color:#a5bddc}:root[data-theme=dark] .creation-tag{--tag-color:#bda8d0}:root[data-theme=dark] .completion-tag{--tag-color:#8ec6b3}:root[data-theme=dark] .due-tag{--tag-color:#dab17a}:root[data-theme=dark] .threshold-tag{--tag-color:#b3bbe6}:root[data-theme=dark] .rec-tag{--tag-color:#d3a9c0}
 
-.actions .accent-action{background:var(--accent);color:var(--on-accent)}.actions .accent-action:hover{background:var(--accent-hover);color:var(--on-accent)}
+.actions .accent-action{background:var(--accent);color:var(--on-accent)}.actions .accent-action:hover,.actions .accent-action.tool-active{background:var(--accent-hover);color:var(--on-accent)}
 
 .tab-cluster{display:flex;align-items:center;gap:8px;flex:none;min-width:0}.tab-lock{flex:none;width:34px;height:34px;border-radius:8px;transition:background .2s,color .2s,transform .2s}.tab-lock svg{width:17px;height:17px}.tab-lock[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}.tab-lock[aria-pressed=true]:hover{background:color-mix(in srgb,var(--accent) 18%,var(--paper))}
 @media(max-width:480px){.tab-cluster{gap:5px}.tab-lock{width:29px;height:29px}.tab-lock svg{width:16px;height:16px}}
@@ -139,13 +139,13 @@ select:not([hidden]){appearance:none;padding-right:30px!important;background-ima
     <button class="icon-btn" id="localModeBtn" type="button" data-tip="切换至纯本地" aria-label="切换至纯本地" aria-pressed="false" data-icon="cloud"></button>
     <button class="icon-btn" id="templatesBtn" aria-label="模板管理" data-tip="模板管理"><span class="template-button-icon" data-icon="bookmark"></span><span class="template-badge" id="templateBadge" aria-hidden="true" hidden></span></button>
     <button class="icon-btn" id="themeBtn" aria-label="切换明暗模式" data-tip="切换明暗模式"></button>
-    <button class="icon-btn" id="linkBtn" type="button" aria-label="分享短链" data-tip="分享短链" data-icon="link" aria-expanded="false" aria-controls="linkPopover"></button>
-    <button class="icon-btn accent-action" id="exportBtn" aria-label="导出 todo.txt" data-tip="导出 todo.txt" data-icon="download"></button>
+    <button class="icon-btn" id="exportBtn" aria-label="导出 todo.txt" data-tip="导出 todo.txt" data-icon="download"></button>
+    <button class="icon-btn accent-action" id="linkBtn" type="button" aria-label="分享短链" data-tip="分享短链" data-icon="link" aria-expanded="false" aria-controls="linkPopover"></button>
   </div>
 </header>
 <main class="workspace">
   <section class="card" aria-label="todo.txt 编辑器">
-    <div class="editor-toolbar"><div class="tab-cluster"><div class="tabs" role="tablist"><button class="tab" id="editTab" role="tab" aria-selected="true" aria-controls="editPanel"><i data-icon="code"></i>原文</button><button class="tab" id="previewTab" role="tab" aria-selected="false" aria-controls="previewPanel"><i data-icon="eye"></i>预览</button></div><button class="icon-btn tab-lock" id="tabLockBtn" type="button" aria-pressed="false" aria-label="锁定视图" data-tip="锁定视图" data-icon="unlock"></button><button class="icon-btn tab-lock" id="clearBlankBtn" type="button" aria-label="清除空行" data-tip="清除空行" data-icon="removeBlank"></button><button class="icon-btn tab-lock" id="thresholdBtn" type="button" aria-pressed="false" aria-label="显示未到阈值的任务" data-tip="显示未到阈值的任务"></button></div><div class="completion-meter" id="completionMeter" role="progressbar" aria-label="任务完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" data-tip="0 项已完成"><svg class="completion-ring" viewBox="0 0 32 32" aria-hidden="true"><circle class="ring-track" cx="16" cy="16" r="12"/><circle id="progressFill" class="ring-fill" cx="16" cy="16" r="12" pathLength="100"/><path class="ring-check" d="m12 16 3 3 5-6"/></svg><span id="progressCount">0 / 0</span></div><div class="toolbar-actions"><button class="icon-btn" id="filterBtn" aria-label="筛选" data-tip="筛选" data-icon="filter" aria-expanded="false" aria-controls="filterPanel"></button><button class="icon-btn" id="searchBtn" aria-label="搜索" data-tip="搜索" data-icon="search" aria-expanded="false" aria-controls="searchPopover"></button><button class="icon-btn" id="importBtn" data-tip="导入 TXT 文件" aria-label="导入 TXT 文件" data-icon="upload"></button><button class="icon-btn" id="saveTemplateBtn" data-tip="存为模板" aria-label="存为模板" data-icon="bookmarkPlus"></button></div></div>
+    <div class="editor-toolbar"><div class="tab-cluster"><div class="tabs" role="tablist"><button class="tab" id="editTab" role="tab" aria-selected="true" aria-controls="editPanel"><i data-icon="code"></i>原文</button><button class="tab" id="previewTab" role="tab" aria-selected="false" aria-controls="previewPanel"><i data-icon="eye"></i>预览</button></div><button class="icon-btn tab-lock" id="tabLockBtn" type="button" aria-pressed="false" aria-label="锁定视图" data-tip="锁定视图" data-icon="unlock"></button><button class="icon-btn tab-lock" id="clearBlankBtn" type="button" aria-label="清除空行" data-tip="清除空行" data-icon="removeBlank"></button><button class="icon-btn tab-lock" id="thresholdBtn" type="button" aria-pressed="false" aria-label="显示未到阈值的任务" data-tip="显示未到阈值的任务"></button></div><div class="completion-meter" id="completionMeter" role="progressbar" aria-label="任务完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" data-tip="0 项已完成"><svg class="completion-ring" viewBox="0 0 32 32" aria-hidden="true"><path id="progressTrack" class="ring-track" pathLength="100"/><path id="progressFill" class="ring-fill" pathLength="100"/><path class="ring-check" d="m12 16 3 3 5-6"/></svg><span id="progressCount">0 / 0</span></div><div class="toolbar-actions"><button class="icon-btn" id="filterBtn" aria-label="筛选" data-tip="筛选" data-icon="filter" aria-expanded="false" aria-controls="filterPanel"></button><button class="icon-btn" id="searchBtn" aria-label="搜索" data-tip="搜索" data-icon="search" aria-expanded="false" aria-controls="searchPopover"></button><button class="icon-btn" id="importBtn" data-tip="导入 TXT 文件" aria-label="导入 TXT 文件" data-icon="upload"></button><button class="icon-btn" id="saveTemplateBtn" data-tip="存为模板" aria-label="存为模板" data-icon="bookmarkPlus"></button></div></div>
     <div class="filter-panel" id="filterPanel" aria-hidden="true" inert><div class="filter-panel-inner"><div class="preview-controls"><select class="filter" id="stateFilter" aria-label="完成状态"><option value="all">全部状态</option><option value="open">待完成</option><option value="done">已完成</option></select><select class="filter" id="projectFilter" aria-label="项目"><option value="">全部项目</option></select><select class="filter" id="contextFilter" aria-label="情境"><option value="">全部情境</option></select><button class="select-trigger time-filter" type="button" id="timeFilterBtn" aria-label="时间筛选" data-tip="时间筛选"><span class="select-text" id="timeFilterLabel">时间</span><svg class="select-chevron" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="15" rx="2"/><path d="M8 3v6m8-6v6M4 11h16"/></svg></button><select class="filter sort-filter" id="sortFilter" aria-label="按条件排序" title="排序并同步到原文"><option value="">排序</option><option value="priority-asc">优先级 A → Z</option><option value="priority-desc">优先级 Z → A</option><option value="open-first">待完成优先</option><option value="done-first">已完成优先</option><option value="due-asc">截止日期 · 近 → 远</option><option value="due-desc">截止日期 · 远 → 近</option><option value="creation-desc">创建日期 · 新 → 旧</option><option value="creation-asc">创建日期 · 旧 → 新</option><option value="completion-desc">完成日期 · 新 → 旧</option><option value="name-asc">任务名称 A → Z</option></select></div></div></div>
     <div class="validation-panel" id="validationPanel" role="status" hidden><div class="validation-heading"><span data-icon="warning"></span><strong id="validationTitle">格式错误</strong></div><div class="validation-issues" id="validationIssues"></div></div><div class="editor-area" id="editPanel" role="tabpanel" aria-labelledby="editTab"><div class="gutter" id="gutter" aria-hidden="true"></div><textarea id="editor" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off" aria-label="todo.txt 原文" placeholder="(A) 任务名称 +项目 @情境 due:2026-12-25"></textarea></div>
     <div class="preview" id="previewPanel" role="tabpanel" aria-labelledby="previewTab" hidden><div id="taskList"></div></div>
@@ -159,9 +159,9 @@ select:not([hidden]){appearance:none;padding-right:30px!important;background-ima
 <div class="search-popover" id="searchPopover" popover="manual" role="search"><span class="search-leading" data-icon="search"></span><input id="search" type="search" placeholder="搜索任务…" aria-label="搜索任务" autocomplete="off"><button class="icon-btn search-clear" id="clearSearch" type="button" aria-label="关闭搜索" data-icon="x"></button></div>
 <dialog id="taskDialog"><form id="taskForm" novalidate><div class="dialog-head"><h2 id="taskDialogTitle">添加任务</h2><button type="button" class="icon-btn" data-close title="关闭" aria-label="关闭" data-icon="x"></button></div><div class="dialog-body">
 <div class="field"><label for="description" class="task-content-label"><span>任务内容 <span class="required-mark" id="taskContentRequired" aria-hidden="true">*</span></span><span class="byte-counter" id="bodyBytes" aria-label="正文 UTF-8 字节数">0 / 240 B</span></label><textarea id="description" rows="2" autofocus placeholder="要完成什么？"></textarea></div>
-<div class="grid"><div class="field"><label for="priority">优先级</label><select id="priority"><option value="">无优先级</option></select></div><div class="field"><label for="creation">创建日期</label><input type="date" id="creation"></div><div class="field"><label for="projects">项目</label><input id="projects" placeholder="工作 学习"></div><div class="field"><label for="contexts">情境</label><input id="contexts" placeholder="电脑 家里"></div><div class="field"><label for="due">截止日期</label><input type="date" id="due"></div><div class="field"><span class="field-label"><label for="threshold">阈值日期</label><button type="button" class="info-btn" data-icon="info" data-tip="到达该日期前，预览默认隐藏这条任务。写入 todo.txt 为 t:YYYY-MM-DD。" aria-label="阈值日期说明"></button></span><input type="date" id="threshold"></div><div class="field"><span class="field-label"><label for="rec">重复周期</label><button type="button" class="info-btn" data-icon="info" data-tip="重复周期，单位 h 小时 / d 天 / b 工作日 / w 周 / m 月 / q 季度 / y 年，例如 rec:1h、rec:3b、rec:1q、rec:2w；只写数字 0–7 表示每周几（1–6 周一至周六，0 和 7 为周日，如 rec:3）。前缀 + 表示严格重复（如 rec:+1w），由支持该约定的客户端按截止日期推算下一次。" aria-label="重复任务说明"></button></span><select id="rec"><option value="">无重复</option><option value="1h">每小时</option><option value="1d">每天</option><option value="1b">每工作日</option><option value="1w">每周</option><option value="2w">每两周</option><option value="1">每周一</option><option value="2">每周二</option><option value="3">每周三</option><option value="4">每周四</option><option value="5">每周五</option><option value="6">每周六</option><option value="7">每周日</option><option value="1m">每月</option><option value="1q">每季度</option><option value="1y">每年</option><option value="custom">自定义…</option></select></div><div class="field"><span class="field-label"><label for="metadata">扩展属性</label><button type="button" class="info-btn" data-icon="info" data-tip="自定义 key:value，例如 effort:30m。作为标签保留，不占用任务正文的 240 字节。" aria-label="扩展属性说明"></button></span><input id="metadata" placeholder="key:value"></div></div>
+<div class="grid"><div class="field"><label for="priority">优先级</label><select id="priority"><option value="">无优先级</option></select></div><div class="field"><label for="creation">创建日期</label><input type="date" id="creation"></div><div class="field"><label for="projects">项目</label><input id="projects" placeholder="工作 学习"></div><div class="field"><label for="contexts">情境</label><input id="contexts" placeholder="电脑 家里"></div><div class="field"><label for="due">截止日期</label><input type="date" id="due"></div><div class="field"><span class="field-label"><label for="threshold">阈值日期</label><button type="button" class="info-btn" data-icon="info" data-tip="到达该日期前，预览默认隐藏这条任务。写入 todo.txt 为 t:YYYY-MM-DD。" aria-label="阈值日期说明"></button></span><input type="date" id="threshold"></div><div class="field"><span class="field-label"><label for="rec">重复周期</label><button type="button" class="info-btn" data-icon="info" data-tip="重复周期，写入 rec:[+]数字[单位]&#10;单位：h 小时 · d 天 · b 工作日 · w 周 · m 月 · q 季度 · y 年&#10;只写单个数字 0–7 表示每周几（1–6 周一至周六，0 和 7 为周日；不支持逗号列表），如 rec:3&#10;前缀 + 表示严格重复（如 rec:+1w），由支持该约定的客户端按截止日期推算下一次。" aria-label="重复任务说明"></button></span><select id="rec"><option value="">无重复</option><option value="1h">每小时</option><option value="1d">每天</option><option value="1b">每工作日</option><option value="1w">每周</option><option value="2w">每两周</option><option value="1">每周一</option><option value="2">每周二</option><option value="3">每周三</option><option value="4">每周四</option><option value="5">每周五</option><option value="6">每周六</option><option value="7">每周日</option><option value="1m">每月</option><option value="1q">每季度</option><option value="1y">每年</option><option value="custom">自定义…</option></select></div><div class="field"><span class="field-label"><label for="metadata">扩展属性</label><button type="button" class="info-btn" data-icon="info" data-tip="自定义 key:value，例如 effort:30m。作为标签保留，不占用任务正文的 240 字节。" aria-label="扩展属性说明"></button></span><input id="metadata" placeholder="key:value"></div></div>
 <div class="field" id="recCustomField" hidden><label for="recCustom">自定义重复周期</label><input id="recCustom" placeholder="例如 3d、+1w、1b、1q、3" autocomplete="off"></div>
-<label class="checkbox-label"><span class="checkbox-wrap"><input id="completed" type="checkbox"><span class="checkbox-visual"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10 3.6 3.6L15.5 6.5" pathLength="1"/></svg></span></span>已完成</label><div class="field" id="completionField" hidden><label for="completion">完成日期</label><input type="date" id="completion"></div><div class="generated" id="generated" aria-live="polite"></div><div class="parsed" id="parsed"><span class="parsed-label">解析</span><div class="parsed-chips" id="parsedChips"></div></div></div><div class="dialog-footer"><button type="button" class="btn btn-outline danger" id="deleteTaskBtn" hidden>删除任务</button><button type="submit" class="btn btn-primary" id="submitTaskBtn">添加任务</button></div></form></dialog>
+<label class="checkbox-label"><span class="checkbox-wrap"><input id="completed" type="checkbox"><span class="checkbox-visual"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10 3.6 3.6L15.5 6.5" pathLength="1"/></svg></span></span>已完成</label><div class="field" id="completionField" hidden><label for="completion">完成日期</label><input type="date" id="completion"></div><div class="generated" id="generated" aria-live="polite"></div><div class="parsed" id="parsed"><span class="parsed-label">解析</span><div class="parsed-chips" id="parsedChips"></div></div><span class="field-error" id="taskFormError" role="alert" hidden></span></div><div class="dialog-footer"><button type="button" class="btn btn-outline danger" id="deleteTaskBtn" hidden>删除任务</button><button type="submit" class="btn btn-primary" id="submitTaskBtn">添加任务</button></div></form></dialog>
 <dialog id="saveDialog"><form id="saveForm" novalidate><div class="dialog-head"><h2>存为模板</h2><button type="button" class="icon-btn" data-close data-icon="x" aria-label="关闭"></button></div><div class="dialog-body"><div class="field"><label for="templateName">模板名称</label><input id="templateName" autofocus required maxlength="80" placeholder="例如：每周计划" autocomplete="off"></div><p class="hint" id="templateSummary"></p></div><div class="dialog-footer"><button class="btn btn-primary" type="submit">保存模板</button></div></form></dialog>
 <dialog id="templatesDialog"><div class="dialog-head"><h2>模板管理</h2><button type="button" class="icon-btn" data-close data-icon="x" aria-label="关闭"></button></div><div class="dialog-body" id="templateList"></div></dialog>
 <dialog id="actionDialog" class="action-dialog" aria-labelledby="actionTitle"><form id="actionForm" novalidate><div class="dialog-head"><h2 id="actionTitle"></h2><button type="button" class="icon-btn" data-close aria-label="关闭" data-icon="x"></button></div><div class="dialog-body"><p id="actionMessage" class="action-message"></p><div class="field" id="actionNameField" hidden><label for="actionName">模板名称 <span class="required-mark" aria-hidden="true">*</span></label><input id="actionName" maxlength="80" autocomplete="off" required></div></div><div class="dialog-footer"><button type="submit" class="btn btn-primary" id="actionSubmit">确定</button></div></form></dialog>
@@ -254,10 +254,27 @@ function mergeProjectedEdit(value,hint){
   }
   return {text:output.join('\n'),rows};
 }
+// Expressive wavy ring: one scalloped circle path reused by track and fill, so
+// pathLength=100 keeps the dash math in percent units.
+const ringPath=(()=>{
+  const R=12,A=.55,lobes=8,parts=[];
+  for(let i=0;i<96;i++){const a=i/96*Math.PI*2,r=R+A*Math.sin(lobes*a);parts.push(`${i?'L':'M'}${(16+r*Math.cos(a)).toFixed(2)} ${(16+r*Math.sin(a)).toFixed(2)}`);}
+  return parts.join('')+'Z';
+})();
+$('progressTrack').setAttribute('d',ringPath);$('progressFill').setAttribute('d',ringPath);
+let lastProgress=null;
 function refresh(renderTasks=true,reproject=true){
   const list=tasks(),done=list.filter(t=>t.completed).length;
   const percent=list.length?Math.round(done/list.length*100):0;
-  $('progressFill').style.strokeDashoffset=100-percent;
+  const fill=$('progressFill'),track=$('progressTrack'),gap=4;
+  fill.style.strokeDashoffset=100-percent;
+  fill.style.opacity=percent>0?1:0;
+  const trackLength=percent<=0?100:Math.max(0,100-percent-gap*2);
+  track.style.strokeDasharray=`${trackLength} 100`;
+  track.style.strokeDashoffset=percent<=0?'0':`${-(percent+gap)}`;
+  track.style.opacity=trackLength>.5?1:0;
+  const changed=lastProgress!==null&&lastProgress!==percent;lastProgress=percent;
+  if(changed&&!reducedMotion.matches)$('completionMeter').querySelector('.completion-ring').animate([{scale:.84},{scale:1}],{duration:440,easing:'cubic-bezier(.34,1.56,.64,1)'});
   $('progressCount').textContent=`${done} / ${list.length}`;
   const meter=$('completionMeter');
   meter.setAttribute('aria-valuenow',percent);
@@ -269,20 +286,39 @@ function refresh(renderTasks=true,reproject=true){
   $('gutter').scrollTop=$('editor').scrollTop;
   if(renderTasks&&!$('previewPanel').hidden)renderPreview();
 }
-function focusErrorLine(number){
+function focusErrorLine(number,spanStart=null,spanEnd=null){
   switchTab(false);const editor=$('editor'),all=lines(),index=Math.max(0,Math.min(all.length-1,number-1));
   if(editorProjection.active&&!editorProjection.rows.includes(index)){setProjectedRows([...editorProjection.rows,index].sort((a,b)=>a-b),true);renderValidation();}
-  const shown=editorProjection.active?editorProjection.rows:all.map((_,i)=>i),position=shown.indexOf(index);let start=0;
-  for(let i=0;i<position;i++)start+=all[shown[i]].length+1;
-  editor.focus({preventScroll:true});editor.setSelectionRange(start,start+all[index].length);editor.scrollTop=Math.max(0,position*28-56);$('gutter').scrollTop=editor.scrollTop;
+  const shown=editorProjection.active?editorProjection.rows:all.map((_,i)=>i),position=shown.indexOf(index);let lineStart=0;
+  for(let i=0;i<position;i++)lineStart+=all[shown[i]].length+1;
+  const lineText=all[index];
+  const from=Number.isInteger(spanStart)?Math.max(0,Math.min(lineText.length,spanStart)):0;
+  const to=Number.isInteger(spanEnd)?Math.max(from,Math.min(lineText.length,spanEnd)):lineText.length;
+  editor.focus({preventScroll:true});editor.setSelectionRange(lineStart+from,lineStart+to);editor.scrollTop=Math.max(0,position*28-56);$('gutter').scrollTop=editor.scrollTop;
 }
 function renderValidation(){
-  const result=validateCurrentText(lastEditableText),issues=$('validationIssues');validationByLine=new Map();
-  issues.replaceChildren();$('validationPanel').hidden=result.ok;
-  if(!result.ok){
-    for(const issue of result.issues){const list=validationByLine.get(issue.line)||[];list.push(issue.message);validationByLine.set(issue.line,list);}
-    $('validationTitle').textContent=localMode?`${result.issues.length} 处格式错误`:`${result.issues.length} 处格式或限额错误 · 未同步`;
-    for(const [number,messages] of validationByLine){const row=number?makeButton('', 'validation-issue',()=>focusErrorLine(number)):element('div','validation-issue');row.append(element('strong','',number?`第 ${number} 行`:'清单'),element('span','',messages.join('；')));issues.append(row);}
+  const result=validateCurrentText(lastEditableText),issues=$('validationIssues'),panel=$('validationPanel');
+  const errorByLine=new Map();
+  for(const issue of result.issues){const key=issue.line??null,list=errorByLine.get(key)||[];list.push(issue);errorByLine.set(key,list);}
+  validationByLine=new Map([...errorByLine].map(([line,items])=>[line,items.map(item=>item.message)]));
+  issues.replaceChildren();panel.hidden=result.ok;
+  if(!panel.hidden){
+    const limitCount=result.issues.filter(issue=>issue.limit).length;
+    const errorLines=errorByLine.size;
+    const errorTail=`（${errorLines} 行${limitCount?`，含 ${limitCount} 处限额`:''}）`;
+    const base=`${result.issues.length} 处错误${errorTail}`;
+    $('validationTitle').textContent=localMode?base:`${base} · 未同步`;
+    const numbers=[...errorByLine.keys()].sort((a,b)=>(a??Infinity)-(b??Infinity));
+    for(const number of numbers){
+      const items=errorByLine.get(number);
+      const messages=items.map(item=>item.message).join('；');
+      const spans=items.filter(item=>Number.isInteger(item.start)&&Number.isInteger(item.end));
+      const spanStart=spans.length?Math.min(...spans.map(item=>item.start)):null;
+      const spanEnd=spans.length?Math.max(...spans.map(item=>item.end)):null;
+      const row=number?makeButton('','validation-issue',()=>focusErrorLine(number,spanStart,spanEnd)):element('div','validation-issue');
+      row.append(element('strong','',number?`第 ${number} 行`:'清单'),element('span','',messages));
+      issues.append(row);
+    }
   }
   renderGutter();
 }
@@ -497,7 +533,26 @@ for(const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')$('priority').add(new Option(`(
 let editing=null;const taskFields=['description','priority','creation','projects','contexts','due','threshold','rec','recCustom','metadata','completed','completion'];
 function tags(value,prefix){return value.trim().split(/\s+/).filter(Boolean).map(token=>prefix+token.replace(new RegExp('^\\'+prefix),''));}
 function recValue(){const choice=$('rec').value;return choice==='custom'?$('recCustom').value.trim().replace(/^rec:/,'').split(/\s+/)[0]:choice;}
-function buildTask(){const complete=$('completed').checked,priority=$('priority').value,creation=$('creation').value,completion=$('completion').value;const body=$('description').value.replace(/\r?\n/g,' ').trim();const meta=$('metadata').value.trim().split(/\s+/).filter(Boolean);const result=[];if(complete){result.push('x');if(completion||creation)result.push(completion||today());}else if(priority)result.push(`(${priority})`);if(creation)result.push(creation);if(body)result.push(body);result.push(...tags($('projects').value,'+'),...tags($('contexts').value,'@'));if($('due').value)result.push(`due:${$('due').value}`);if($('threshold').value)result.push(`t:${$('threshold').value}`);const rec=recValue();if(rec)result.push(`rec:${rec}`);result.push(...meta);if(complete&&priority)result.push(`pri:${priority}`);return result.join(' ');}
+function buildTaskParts(){
+  const complete=$('completed').checked,priority=$('priority').value,creation=$('creation').value,completion=$('completion').value;
+  const body=$('description').value.replace(/\r?\n/g,' ').trim();
+  const meta=$('metadata').value.trim().split(/\s+/).filter(Boolean);
+  const entries=[],push=(field,text)=>{if(text)entries.push({field,text});};
+  if(complete){push('completed','x');if(completion||creation)push('completion',completion||today());}
+  else if(priority)push('priority',`(${priority})`);
+  push('creation',creation);push('description',body);
+  for(const token of tags($('projects').value,'+'))push('projects',token);
+  for(const token of tags($('contexts').value,'@'))push('contexts',token);
+  if($('due').value)push('due',`due:${$('due').value}`);
+  if($('threshold').value)push('threshold',`t:${$('threshold').value}`);
+  const rec=recValue();if(rec)push($('rec').value==='custom'?'recCustom':'rec',`rec:${rec}`);
+  for(const token of meta)push('metadata',token);
+  if(complete&&priority)push('priority',`pri:${priority}`);
+  let cursor=0;const parts=[];
+  for(const item of entries){parts.push({field:item.field,start:cursor,end:cursor+item.text.length});cursor+=item.text.length+1;}
+  return {raw:entries.map(item=>item.text).join(' '),parts};
+}
+function buildTask(){return buildTaskParts().raw;}
 // The 解析 row re-reads the line that would be written, so the form and the
 // 原文 never disagree about what t:/rec: mean.
 function renderParsed(raw){
@@ -508,21 +563,71 @@ function renderParsed(raw){
   for(const [cls,text] of specs)chips.append(element('span',cls,text));
   if(thresholdPending(t))chips.append(element('span','parsed-note','未到阈值 · 预览默认隐藏'));
 }
+let taskTouched=false;
+function taskIssueFields(issue,parts){
+  const whole=/^(任务内容不能为空|任务正文为 |TXT 文件|每份清单最多|完成标记|优先级格式应为|一项任务只能有一个|完成标记、优先级)/.test(issue.message);
+  if(!whole&&Number.isInteger(issue.start)&&Number.isInteger(issue.end)&&issue.end>issue.start){
+    const fields=new Set();
+    for(const part of parts)if(part.start<issue.end&&issue.start<part.end)fields.add(part.field);
+    if(fields.size)return [...fields];
+  }
+  return ['description'];
+}
+function validateTaskForm(showErrors=false,focusFirst=false){
+  clearFieldErrors($('taskForm'));
+  const formError=$('taskFormError');formError.hidden=true;formError.textContent='';
+  const errorsByField=new Map(),addError=(field,message)=>{const list=errorsByField.get(field)||[];if(!list.includes(message))list.push(message);errorsByField.set(field,list);};
+  const hasContent=Boolean($('description').value.trim()||$('projects').value.trim()||$('contexts').value.trim()||$('metadata').value.trim()||$('due').value);
+  const {raw,parts}=buildTaskParts();
+  let valid=true;
+  if(!hasContent){valid=false;addError('description','请输入任务内容或标签');}
+  const metadataTokens=$('metadata').value.trim().split(/\s+/).filter(Boolean);
+  if(!metadataTokens.every(token=>/^[^\s:]+:\S+$/.test(token))){valid=false;addError('metadata','请使用 key:value 格式');}
+  if(hasContent&&raw){
+    const check=validateCurrentText(raw);
+    if(!check.ok){valid=false;for(const issue of check.issues)for(const field of taskIssueFields(issue,parts))addError(field,issue.message);}
+  }
+  if(showErrors){
+    let focused=false;
+    for(const [field,messages] of errorsByField){
+      const input=$(field);if(!input)continue;
+      setFieldError(input,messages.join('；'),{focus:focusFirst&&!focused});
+      if(focusFirst&&!focused)focused=true;
+    }
+  }
+  $('submitTaskBtn').disabled=Boolean((taskTouched||showErrors)&&!valid);
+  return {valid,raw,errorsByField};
+}
 function updateGenerated(){
   $('completionField').hidden=!$('completed').checked;
   $('recCustomField').hidden=$('rec').value!=='custom';
   const requiresDescription=!['projects','contexts','metadata','due'].some(id=>$(id).value.trim());
   $('taskContentRequired').hidden=!requiresDescription;
   $('description').setAttribute('aria-required',requiresDescription);
-  if(!requiresDescription||$('description').value.trim())clearFieldError($('description'));
   const raw=buildTask();$('generated').textContent=raw||'todo.txt';renderParsed(raw);
   const size=TodoLimits.byteLength(TodoLimits.taskDescription(raw));$('bodyBytes').textContent=`${size} / ${TodoLimits.MAX_BODY_BYTES} B`;$('bodyBytes').hidden=localMode;$('bodyBytes').classList.toggle('over-limit',!localMode&&size>TodoLimits.MAX_BODY_BYTES);
   for(const id of ['creation','due','completion','threshold'])syncDate($(id));
+  validateTaskForm(taskTouched,false);
 }
-function openTask(t=null){if(!appReady)return;if(!localMode&&!t&&tasks().length>=TodoLimits.MAX_TASKS){toast(`每份清单最多 ${TodoLimits.MAX_TASKS} 项任务`,'error');return;}editing=t;$('taskForm').reset();clearFieldErrors($('taskForm'));$('taskDialogTitle').textContent=t?'编辑任务':'添加任务';$('submitTaskBtn').textContent=t?'保存任务':'添加任务';$('deleteTaskBtn').hidden=!t;$('creation').value=t?t.creation:today();$('description').value=t?t.description:'';$('priority').value=t?t.priority:'';syncDropdown($('priority'));$('projects').value=t?t.projects.map(tag=>tag.slice(1)).join(' '):'';$('contexts').value=t?t.contexts.map(tag=>tag.slice(1)).join(' '):'';$('due').value=t?t.due:'';$('threshold').value=t?t.threshold:'';const rec=t?t.rec:'';const preset=rec&&Array.from($('rec').options).some(option=>option.value===rec);$('rec').value=rec&&!preset?'custom':rec;$('recCustom').value=preset?'':rec;syncDropdown($('rec'));$('metadata').value=t?t.metadata.join(' '):'';$('completed').checked=Boolean(t?.completed);$('completion').value=t?t.completion:'';updateGenerated();$('taskDialog').showModal();}
-$('addBtn').onclick=()=>openTask();for(const field of taskFields)$(field).addEventListener('input',()=>{if(field==='completed'&&$('completed').checked&&!$('completion').value)$('completion').value=today();updateGenerated();});
-$('taskForm').onsubmit=e=>{e.preventDefault();const body=$('description');const meta=$('metadata');const metadataValid=meta.value.trim().split(/\s+/).filter(Boolean).every(token=>/^[^\s:]+:\S+$/.test(token));if(!body.value.trim()&&!$('projects').value.trim()&&!$('contexts').value.trim()&&!$('metadata').value.trim()&&!$('due').value){setFieldError(body,'请输入任务内容或标签');return;}if(!metadataValid){setFieldError(meta,'请使用 key:value 格式');return;}const raw=buildTask(),check=validateCurrentText(raw);if(!check.ok){setFieldError(body,check.message);return;}const saved=editing?replaceLine(editing.index,raw):appendText(raw);if(!saved)return;closeDialog($('taskDialog'));toast(editing?'任务已更新':'任务已添加');};
-$('description').oninput=()=> clearFieldError($('description'));$('metadata').oninput=()=> clearFieldError($('metadata'));$('deleteTaskBtn').onclick=()=>{if(editing)requestTaskDeletion(editing,$('taskDialog'));};
+function openTask(t=null){if(!appReady)return;if(!localMode&&!t&&tasks().length>=TodoLimits.MAX_TASKS){toast(`每份清单最多 ${TodoLimits.MAX_TASKS} 项任务`,'error');return;}editing=t;taskTouched=false;$('taskForm').reset();clearFieldErrors($('taskForm'));$('taskDialogTitle').textContent=t?'编辑任务':'添加任务';$('submitTaskBtn').textContent=t?'保存任务':'添加任务';$('deleteTaskBtn').hidden=!t;$('creation').value=t?t.creation:today();$('description').value=t?t.description:'';$('priority').value=t?t.priority:'';syncDropdown($('priority'));$('projects').value=t?t.projects.map(tag=>tag.slice(1)).join(' '):'';$('contexts').value=t?t.contexts.map(tag=>tag.slice(1)).join(' '):'';$('due').value=t?t.due:'';$('threshold').value=t?t.threshold:'';const rec=t?t.rec:'';const preset=rec&&Array.from($('rec').options).some(option=>option.value===rec);$('rec').value=rec&&!preset?'custom':rec;$('recCustom').value=preset?'':rec;syncDropdown($('rec'));$('metadata').value=t?t.metadata.join(' '):'';$('completed').checked=Boolean(t?.completed);$('completion').value=t?t.completion:'';updateGenerated();$('taskDialog').showModal();}
+$('addBtn').onclick=()=>openTask();
+for(const field of taskFields)$(field).addEventListener('input',()=>{
+  taskTouched=true;
+  if(field==='completed'&&$('completed').checked&&!$('completion').value)$('completion').value=today();
+  updateGenerated();
+});
+$('taskForm').onsubmit=e=>{
+  e.preventDefault();taskTouched=true;
+  const validation=validateTaskForm(true,true);
+  if(!validation.valid)return;
+  const raw=validation.raw,source=lines();
+  const candidate=editing?source.map((line,index)=>index===editing.index?raw:line).join('\n'):(!lastEditableText?raw:lastEditableText+(lastEditableText.endsWith('\n')?'':'\n')+raw);
+  const combined=validateCurrentText(candidate);
+  if(!combined.ok){const formError=$('taskFormError');formError.textContent=combined.message;formError.hidden=false;$('submitTaskBtn').disabled=true;return;}
+  const saved=editing?replaceLine(editing.index,raw):appendText(raw);
+  if(!saved)return;
+  closeDialog($('taskDialog'));toast(editing?'任务已更新':'任务已添加');
+};$('deleteTaskBtn').onclick=()=>{if(editing)requestTaskDeletion(editing,$('taskDialog'));};
 function syncTemplateBadge(){
   const count=templates.length,badge=$('templateBadge'),button=$('templatesBtn');
   badge.hidden=count===0;badge.textContent=count>99?'99+':String(count);
@@ -749,9 +854,9 @@ function clearFieldError(input){
   const error=$(`${input.id}-error`);error?.remove();input.removeAttribute('aria-invalid');input.removeAttribute('aria-describedby');
 }
 function clearFieldErrors(form){form.querySelectorAll('[aria-invalid=true]').forEach(clearFieldError);}
-function setFieldError(input,message){
+function setFieldError(input,message,{focus=true}={}){
   clearFieldError(input);input.setAttribute('aria-invalid','true');
-  const error=element('span','field-error',message);error.id=`${input.id}-error`;error.setAttribute('role','alert');input.setAttribute('aria-describedby',error.id);input.parentElement.append(error);input.focus();
+  const error=element('span','field-error',message);error.id=`${input.id}-error`;error.setAttribute('role','alert');input.setAttribute('aria-describedby',error.id);input.parentElement.append(error);if(focus)input.focus();
 }
 for(const id of ['templateName','actionName'])$(id).addEventListener('input',()=>clearFieldError($(id)));
 function showActionDialog({title,message='',buttonText='确定',danger=false,name=null}){
@@ -1351,7 +1456,10 @@ window.addEventListener('storage',event=>{
   }
 });
 
-let linkOpen=false,linkAnimation=null;
+let linkOpen=false,linkAnimation=null,linkCloseTimer=0;
+function cancelLinkClose(){if(linkCloseTimer){clearTimeout(linkCloseTimer);linkCloseTimer=0;}}
+function scheduleLinkClose(){cancelLinkClose();linkCloseTimer=setTimeout(()=>{linkCloseTimer=0;if(linkOpen)closeLink();},160);}
+function hoveringLink(event){return event.pointerType==='mouse'||event.pointerType==='pen';}
 function positionLink(){
   const popup=$('linkPopover'),rect=$('linkBtn').getBoundingClientRect(),width=Math.min(420,innerWidth-24);
   popup.style.width=`${width}px`;popup.style.left=`${Math.max(12,Math.min(rect.right-width+12,innerWidth-width-12))}px`;
@@ -1359,6 +1467,7 @@ function positionLink(){
 }
 function hideLinkPopover(){const popup=$('linkPopover');if(typeof popup.hidePopover==='function'&&popup.matches(':popover-open'))popup.hidePopover();else popup.classList.remove('fallback-open');}
 function closeLink(focus=false,instant=false){
+  cancelLinkClose();
   if(!linkOpen){if(instant){linkAnimation?.cancel();hideLinkPopover();}return;}
   linkOpen=false;const button=$('linkBtn');button.setAttribute('aria-expanded','false');button.classList.remove('tool-active');
   const popup=$('linkPopover'),style=getComputedStyle(popup),start={opacity:style.opacity,transform:style.transform};linkAnimation?.cancel();
@@ -1368,12 +1477,17 @@ function closeLink(focus=false,instant=false){
 }
 function openLink(){
   if(!appReady||!shortCode||localMode)return;
+  cancelLinkClose();
   closeSearch();closeDropdown();closeCalendar();linkAnimation?.cancel();const popup=$('linkPopover');linkOpen=true;
   if(typeof popup.showPopover==='function'){if(!popup.matches(':popover-open'))popup.showPopover();}else popup.classList.add('fallback-open');
   $('linkBtn').setAttribute('aria-expanded','true');$('linkBtn').classList.add('tool-active');positionLink();
   if(!reducedMotion.matches)linkAnimation=popup.animate([{opacity:0,transform:'translateY(-7px) scale(.97)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:230,easing:'cubic-bezier(.2,.75,.25,1)'});
 }
 $('linkBtn').onclick=()=>{if(linkOpen)closeLink(true);else openLink();};
+$('linkBtn').addEventListener('pointerenter',event=>{if(hoveringLink(event)){cancelLinkClose();if(!linkOpen)openLink();}});
+$('linkBtn').addEventListener('pointerleave',event=>{if(hoveringLink(event))scheduleLinkClose();});
+$('linkPopover').addEventListener('pointerenter',event=>{if(hoveringLink(event))cancelLinkClose();});
+$('linkPopover').addEventListener('pointerleave',event=>{if(hoveringLink(event))scheduleLinkClose();});
 $('copyLink').onclick=async()=>{
   const url=$('shortLink').href;try{await navigator.clipboard.writeText(url);toast('已复制原文分享链接');}catch{const copy=element('textarea');copy.value=url;copy.style.position='fixed';copy.style.opacity='0';document.body.append(copy);copy.select();const success=document.execCommand('copy');copy.remove();toast(success?'已复制原文分享链接':'请长按短链复制',success?'success':'error');}
 };
